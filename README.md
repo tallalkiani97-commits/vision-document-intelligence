@@ -21,11 +21,15 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 python scripts/make_sample.py
-python scripts/ocr_document.py outputs/sample_invoice.png
+python scripts/ocr_document.py data/sample_invoice.png
 pytest -q
 ```
 
 Tesseract must also be installed on the operating system for the OCR command. See the [Tesseract installation documentation](https://tesseract-ocr.github.io/tessdoc/Installation.html).
+
+## Included dataset
+
+A small synthetic fixture is committed under [`data/`](data/). See [`data/README.md`](data/README.md) and [`data/manifest.json`](data/manifest.json) for provenance and reproduction instructions. It is included for reproducible smoke tests, not for accuracy claims.
 
 ## Architecture
 
