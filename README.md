@@ -14,7 +14,27 @@ Document processing is a practical Computer Vision workflow. The useful engineer
 
 **Result:** The command produces extracted text, word-level confidence values, bounding boxes, and a visual overlay. Each stage is independently testable.
 
-## Run it
+## Run it locally
+
+Run these commands in a terminal after cloning the repository. You need Python 3.10+, Git, and `pip`.
+
+```bash
+git clone https://github.com/tallalkiani97-commits/vision-document-intelligence.git
+cd vision-document-intelligence
+```
+
+### Windows PowerShell
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+python scripts/make_sample.py
+python scripts/ocr_document.py data/sample_invoice.png
+pytest -q
+```
+
+### macOS/Linux
 
 ```bash
 python3 -m venv .venv
@@ -25,7 +45,7 @@ python scripts/ocr_document.py data/sample_invoice.png
 pytest -q
 ```
 
-Tesseract must also be installed on the operating system for the OCR command. See the [Tesseract installation documentation](https://tesseract-ocr.github.io/tessdoc/Installation.html).
+The preprocessing tests run without Tesseract. Install the Tesseract binary before running OCR; see the [Tesseract installation documentation](https://tesseract-ocr.github.io/tessdoc/Installation.html).
 
 ## Included dataset
 
